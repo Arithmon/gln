@@ -125,3 +125,53 @@ LEAN_PATH=.lake/build/lib/lean lean -o .lake/build/lib/lean/Arithmon/ChargedOcto
 LEAN_PATH=.lake/build/lib/lean lean Arithmon/ChargedOctonions/WitnessTraceContraction.lean
 LEAN_PATH=.lake/build/lib/lean lean Arithmon/ChargedOctonions/TraceConjugacyCertificate.lean
 ```
+
+## Stage 8: rational factorial matrix bridge and coefficient bounds
+
+The trace route now reaches ordinary Mathlib matrix rings at the pinned
+toolchain and Mathlib revision. `MatrixTraceBridge.lean` checks the six
+integer matrix identities (quadratic recurrences, both products, conjugation,
+and involution) for all 23 actual witnesses by ordinary kernel `decide`.
+The all-power sum, product and intertwining identities follow deductively in
+an arbitrary ring. `RationalTraceBridge.lean` divides by the actual dyadic
+scale, proving
+$$
+ A^m+B^m=s_m I,\quad A^m B^m=B^m A^m=I,\quad JA^m=B^mJ,\quad J^2=I
+$$
+where $B=A^{-1}$ and $s_m=b_m/z^m$. It implements the genuine ring homomorphism
+into matrices of dimension $n!$ for $n\ge8$ via block diagonal replication
+and a finite type equivalence; the choice of threshold differs only at
+finitely many indices from the earlier construction. The same identities,
+including the bounded scalar Bezout contraction at every such $n$, are Lean
+theorems. No full factorial-size matrices need be evaluated.
+
+`TraceArchBound.lean` derives a uniform rational archimedean coefficient
+bound on both powers from the independently proved trace bound $|s_m|\le2$.
+Writing $D=A-B$ and $\delta=s_1^2-4\ne0$, one has
+$D^2=\delta I$ and
+$$
+ A^m=s_{m+1}\delta^{-1}D-s_m\delta^{-1}DB.
+$$
+Only two fixed matrices occur on the right, removing the need for a Gram
+comparison in this part of the proof. The explicit finite entry sum gives
+a uniform bound also for $B^m$, and the entries of both are integers divided
+by $z^m=2^{dm}$. The theorem `factorial_bounds` transfers both properties
+to the actual factorial block matrices. These properties are precisely
+the elementary coefficient estimates needed for the eventual size bounds;
+the interpretation of `Spot.abs`, conversion into `Large`/`SizeLe`,
+and native FirstWorld defect calculus remain separate Lean obligations.
+
+All printed axioms in [matrix_trace_bridge.log](matrix_trace_bridge.log)
+are standard `propext`, `Classical.choice`, and `Quot.sound`.
+There is no `sorryAx` or `native_decide` dependence in the new theorems.
+
+Replay with exactly the pinned Mathlib and Lean toolchain; no native GLn
+imports or full GLn build are needed:
+```sh
+lake exe cache get Mathlib.Data.Matrix.Basic Mathlib.Data.Matrix.Block Mathlib.LinearAlgebra.Matrix.Reindex Mathlib.Tactic.NoncommRing Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Algebra.Order.Field.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Module
+mkdir -p .lake/build/lib/lean/Arithmon/ChargedOctonions
+for mod in FiniteCertificate MatrixWitness ScalarContraction WitnessTraceContraction TraceConjugacyCertificate MatrixTraceBridge RationalTraceBridge TraceArchBound; do
+  lake env lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/$mod.olean Arithmon/ChargedOctonions/$mod.lean || exit 1
+done
+```
+For a restricted filesystem, set `XDG_CACHE_HOME` to a writable directory.

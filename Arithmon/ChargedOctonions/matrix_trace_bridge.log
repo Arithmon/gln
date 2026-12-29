@@ -1,0 +1,51 @@
+'Arithmon.ChargedOctonions.MatrixTraceBridge.allInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.MatrixTraceBridge.actual_matrix_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.MatrixTraceBridge.actual_matrix_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.MatrixTraceBridge.actual_matrix_products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.factorial_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.rational_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.rational_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.rational_products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.rational_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.rational_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.factorial_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.factorial_products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.factorial_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.factorial_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalTraceBridge.factorial_trace_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.TraceArchBound.factorial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.TraceArchBound.dyadic_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.TraceArchBound.uniform_arch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.TraceArchBound.coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.TraceArchBound.trace_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.TraceArchBound.power_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
