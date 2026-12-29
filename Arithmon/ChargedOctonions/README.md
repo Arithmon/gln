@@ -63,3 +63,30 @@ LEAN_PATH=.lake/build/lib/lean lean Arithmon/ChargedOctonions/KernelRecurrence.l
 lake env lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/PowerResidue.olean Arithmon/ChargedOctonions/PowerResidue.lean
 lake env lean Arithmon/ChargedOctonions/WitnessPowerResidue.lean
 ```
+
+## Stage 4: simplify the integral half-rank left inverse
+
+`BezoutExtraction.lean` checks the adjugate-selector identity and a simpler two-coefficient construction in ordinary Lean. If C=M V is the selected four-column matrix, VᵀV=I, and P selects four rows with odd minor b=det(P C), then
+```
+U1 = adj(P C) P          U1 C = b I
+U2 = Vᵀ adj(M)           U2 C = det(M) I
+```
+The determinant is a pure dyadic power (its square being a pure dyadic power is sufficient). Hence b and det(M) are coprime. A two-coefficient Bezout relation gives an integer U=x U1+y U2 with U C=I. This avoids a general Smith-transform theorem or all-minors gcd theorem. The determinant-square consequence of the invariant Gram identity is also checked in Lean. All new lemmas have only ordinary Lean axioms, no native-decision dependence.
+
+The ordinary archimedean bound in this alternative construction is polynomial: if entries of M have magnitude ≤H, then |b|≤4!H⁴, |det M|≤8!H⁸, |x|≤|det M| and |y|≤|b|+1. The adjugate bounds yield U=O(H¹¹), thus an archimedean twist at most 11c for H=O(2^(dm)), c=d log2. The original minor-sum proof has a better arch bound (7c), but both yield the same minimal-prime-divisor and half-height lower bound because the archimedean and 2-adic supports are disjoint. The 11c bound is an ordinary arithmetic derivation, not part of the Lean lemma.
+
+```sh
+lake env lean Arithmon/ChargedOctonions/BezoutExtraction.lean
+cd Arithmon/ChargedOctonions/replay
+python gln_two_minor_audit.py
+```
+The replay uses a fixed odd row minor for each of the 23 witnesses and verifies the two-coefficient adjugate identity for all 368 tested powers, including m=5040, without materializing the full repeated factorial-dimension matrix.
+
+`ActualExtraction.lean` completes the arithmetic **existence** step for the actual 23 matrices: the concrete fixed selectors and odd minors, Gram matrix/inverse and preservation identities are checked with ordinary kernel `decide`; determinant-square and odd-minor persistence for every positive power follow deductively. The theorem `actual_power_left_inverse` proves that every positive power of each selected matrix has an integer left inverse on its fixed four selected columns, with only ordinary Lean axioms. The scalar-factor arithmetic and eventual archimedean growth bound in the full factorial-size sequence, and the connection to native FirstWorld, remain separate obligations; the existence statement alone is not a bound on the chosen inverse.
+
+After compiling the preceding dependencies:
+```sh
+lake env lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/WitnessPowerResidue.olean Arithmon/ChargedOctonions/WitnessPowerResidue.lean
+lake env lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/BezoutExtraction.olean Arithmon/ChargedOctonions/BezoutExtraction.lean
+lake env lean Arithmon/ChargedOctonions/ActualExtraction.lean
+```
