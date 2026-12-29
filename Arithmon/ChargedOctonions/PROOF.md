@@ -42,6 +42,8 @@ Let S(n)=2^(-d n!) I_(n!), and let S^(-1)(n)=2^(d n!) I_(n!). Both are admissibl
 
 ## 3. Integral half-rank extraction, for every power m
 
+**Stage 5 refinement:** [BOUNDED_EXTRACTION.md](BOUNDED_EXTRACTION.md) replaces the polynomial $7c$ archimedean bound below by a linear-size construction with archimedean coefficient $c$, without changing the subsequent degree conclusions. The original proof is retained for comparison.
+
 Use v0.7's all-power proof for the actual A. The integer matrix M_m=2^(md) A^m has determinant 2^(8md), reduction of rank four mod 2 equal to that of M_1, and all entries bounded in absolute value by H_m=2*2^(md). Pick a fixed set J of four columns independent mod 2 in M_1. They remain independent for every m. Let C_m be the resulting 8-by-4 columns of M_m.
 
 The gcd of its 4-by-4 maximal minors is one. Indeed some minor is odd by independence, and the gcd divides det(M_m) by Laplace expansion along J, a pure power of two. There are at most 70 minors. This is a genuine primitivity argument, not the assertion that some minor is +/-1.

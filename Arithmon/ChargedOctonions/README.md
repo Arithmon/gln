@@ -90,3 +90,13 @@ lake env lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/WitnessPowerResi
 lake env lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/BezoutExtraction.olean Arithmon/ChargedOctonions/BezoutExtraction.lean
 lake env lean Arithmon/ChargedOctonions/ActualExtraction.lean
 ```
+
+## Stage 5: linear archimedean-size extraction
+
+[BOUNDED_EXTRACTION.md](BOUNDED_EXTRACTION.md) sharpens the all-power bound without a full determinant or control on the initial Bezout coefficients. Use the integral scaled inverse (N=G^{-1}M^TG=Q A^{-m}), (Q=2^{dm}), then subtract integer combinations of its complementary rows to reduce the corresponding coordinates of (U_0M) into centered residues modulo (Q^2). The resulting integer left inverse has max-entry at most (5Q) for every positive power. Thus the archimedean SizeLe coefficient is (c=d\log 2), rather than (7c) or (11c). The finite-place bounds and the previous conditional minimum divisor and half-height lower bound are unchanged. This is an ordinary proof, not yet a Lean-checked growth theorem.
+
+```sh
+cd Arithmon/ChargedOctonions/replay
+python gln_bounded_inverse_audit.py
+```
+All 368 actual power controls and doubled-column negative controls pass, including m=5040; no factorial-size matrices are materialized.
