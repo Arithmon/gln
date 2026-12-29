@@ -110,3 +110,18 @@ cd Arithmon/ChargedOctonions/replay
 python gln_trace_height_audit.py
 ```
 The replay constructs all 23 fixed rational involutions and checks 368 scaled conjugacies, exact scalar contractions, and nonprimitive negative controls. Generic quadratic conjugacy, scalar contraction, actual SizeLe and native defect calculus remain formalization targets.
+
+## Stage 7: kernel-checked scalar arithmetic and conjugators
+
+Three new modules compile with the pinned Lean 4.34.1 **using core Lean only**, without rebuilding Mathlib or native GLn. `ScalarContraction.lean` proves dyadic Bezout by induction (parity lifting), linear coefficient bounds (noncentered $|x|\le Q$, $|y|\le 2Q+1$), the reduced-trace energy invariant, and the bound $|b_m|\le 2|z|^m$ for all powers when $4z^2-u^2>0$. `WitnessTraceContraction.lean` checks the discriminant and parity of all 23 actual witnesses by ordinary `decide`, then derives `actual_trace_numerator_all_powers`, including the bounded scalar contraction for every positive exponent, not merely a finite power test. `TraceConjugacyCertificate.lean` checks the 23 specific integer-scaled static rational conjugators: $T^2=\mathrm{scale}^2 I$ and $TX=(uI-X)T$. All new theorems use only standard Lean axioms (printed in the log); imported native-decide receipts are not dependencies. The finite list-matrix identities still need transfer to native Matrix and Large, as do the actual model defect laws and SizeLe. No native graph-height theorem is claimed compiled.
+
+Replay in a standalone checkout of these files with exactly the pinned toolchain:
+
+```sh
+mkdir -p .lake/build/lib/lean/Arithmon/ChargedOctonions
+lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/FiniteCertificate.olean Arithmon/ChargedOctonions/FiniteCertificate.lean
+LEAN_PATH=.lake/build/lib/lean lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/MatrixWitness.olean Arithmon/ChargedOctonions/MatrixWitness.lean
+LEAN_PATH=.lake/build/lib/lean lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/ScalarContraction.olean Arithmon/ChargedOctonions/ScalarContraction.lean
+LEAN_PATH=.lake/build/lib/lean lean Arithmon/ChargedOctonions/WitnessTraceContraction.lean
+LEAN_PATH=.lake/build/lib/lean lean Arithmon/ChargedOctonions/TraceConjugacyCertificate.lean
+```

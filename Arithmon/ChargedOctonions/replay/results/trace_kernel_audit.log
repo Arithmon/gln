@@ -1,0 +1,13 @@
+Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52
+All three commands completed with exit 0.
+'Arithmon.ChargedOctonions.ScalarContraction.trace_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.ScalarContraction.traceNumer_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.ScalarContraction.traceNumer_odd' depends on axioms: [propext]
+'Arithmon.ChargedOctonions.ScalarContraction.traceNumer_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.ScalarContraction.dyadic_bezout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.ScalarContraction.dyadic_bezout_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.WitnessTraceContraction.allTraceInputs' depends on axioms: [propext]
+'Arithmon.ChargedOctonions.WitnessTraceContraction.actual_trace_numerator_all_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.TraceConjugacyCertificate.coverage' does not depend on any axioms
+'Arithmon.ChargedOctonions.TraceConjugacyCertificate.allConjugators' depends on axioms: [propext]
+'Arithmon.ChargedOctonions.TraceConjugacyCertificate.certificate_of_mem' depends on axioms: [propext, Quot.sound]

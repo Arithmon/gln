@@ -171,3 +171,7 @@ or use ActualExtraction.lean to establish the main minimum
 charge theorem by this route. The scalar contraction, static
 rational conjugacy (generic quadratic basis), eventual SizeLe
 statements and defect laws still require a native formalization.
+
+## 5. Stage 7 kernel arithmetic
+
+The scalar integer argument is now proved in `ScalarContraction.lean` with core Lean: parity lifting constructs dyadic Bezout coefficients, and a quadratic energy identity proves the uniform size bound from the positive discriminant gap. The Lean proof uses noncentered bounds $|x|\le Q$, $|y|\le 2Q+1$, which give the identical SizeLe coefficient. `WitnessTraceContraction.actual_trace_numerator_all_powers` connects this to the 23 stored actual traces and is universal in the exponent. The 23 concrete scaled rational conjugators are kernel-checked as list-matrix equalities in `TraceConjugacyCertificate.lean`. Native Matrix transfer, eventual factorial block action and actual degree calculus remain open. No model-dependent height theorem is yet formally checked.
