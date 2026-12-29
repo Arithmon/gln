@@ -1,0 +1,6 @@
+import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.Assembly
+import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelSeparation.Separation
+import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelExtension.Extension
+import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelRetraction.Retraction
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3

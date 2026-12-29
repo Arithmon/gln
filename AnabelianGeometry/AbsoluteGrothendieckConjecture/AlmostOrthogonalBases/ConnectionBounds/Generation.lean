@@ -1,0 +1,8 @@
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.ConnectionBounds.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.AlmostOrthogonalFamily.Generation
+
+namespace AbsoluteGrothendieck.UniformSenBounds.Core
+
+theorem eigenvectorGeneration_holds : eigenvectorGeneration := AlmostOrthogonalFamily₂.C3gen_proof
+
+end AbsoluteGrothendieck.UniformSenBounds.Core

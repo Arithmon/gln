@@ -1,0 +1,4 @@
+import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.CoordinateFunctions.Continuity
+import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.CoordinateFunctions.ShimuraReciprocity
+import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.CoordinateFunctions.Generation
+import GaussianModel.SteinbergRankThree.Coordinates.Algebraic.CoordinateFunctions.Separation

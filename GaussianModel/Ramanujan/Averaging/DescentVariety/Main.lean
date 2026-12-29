@@ -1,0 +1,4 @@
+import GaussianModel.Ramanujan.Averaging.DescentVariety.Cohomology
+import GaussianModel.Ramanujan.Averaging.DescentVariety.Jets
+import GaussianModel.Ramanujan.Averaging.DescentVariety.FiniteFlatCover
+import GaussianModel.Ramanujan.Averaging.DescentVariety.SpreadingOut

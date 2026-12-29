@@ -1,0 +1,10 @@
+import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.PotentialSemistability
+import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.FaltingsNumberFields
+import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurityAtFinitePlaces
+
+namespace ReciprocityAllWeights.EtaleCohomologyOfVarieties
+
+theorem cohomologyIsDeRham : CohomologyIsDeRham :=
+  ⟨deRhamOverPAdicFields_holds, semistableOverPAdicFields, deRhamOverNumberFields, DeRhamComparison.pure_of deRhamOverNumberFields⟩
+
+end ReciprocityAllWeights.EtaleCohomologyOfVarieties

@@ -1,0 +1,12 @@
+import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.FromZetaFunction
+import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.ZetaRiemannHypothesis
+
+noncomputable section
+
+open AlgebraicGeometry
+
+namespace ReciprocityAllWeights.EtaleCohomologyOfVarieties
+
+theorem delignePurity : DelignePurity := delignePurity_of zetaRiemann
+
+end ReciprocityAllWeights.EtaleCohomologyOfVarieties

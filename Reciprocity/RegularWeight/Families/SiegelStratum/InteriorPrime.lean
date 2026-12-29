@@ -1,0 +1,9 @@
+import Reciprocity.RegularWeight.Families.SiegelStratum.InteriorPrimeReduction
+import Reciprocity.RegularWeight.PadicGroups.Iwahori.LocalDatum
+import Reciprocity.RegularWeight.PadicGroups.Iwahori.IdentityTheorem
+
+namespace Classicality
+
+theorem siegelToInteriorPrime_holds : FamilyNonvanishingStatements.SiegelToInteriorPrime := PointOutputAssembly.siegelToInteriorPrime_of_hypotheses monoA_holds locIw_holds ptsId_holds
+
+end Classicality

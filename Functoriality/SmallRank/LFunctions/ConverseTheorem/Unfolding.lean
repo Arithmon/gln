@@ -1,0 +1,5 @@
+import Functoriality.SmallRank.LFunctions.ConverseTheorem.IwasawaForm
+import Functoriality.SmallRank.LFunctions.ConverseTheorem.ArchimedeanIntegral
+namespace UnitaryConverseTheorem.Cp
+theorem unfoldingOfConvergence : UnfoldingOfConvergence₂ := tUnf_of_archI UnfoldingMajorants.archimedeanMajorantIntegrable
+end UnitaryConverseTheorem.Cp

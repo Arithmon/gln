@@ -1,0 +1,5 @@
+import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.GenericityKirillov
+set_option autoImplicit false
+namespace ArtinGalois.EllipticWhittakerLocal
+def DaM : Prop := GelfandKazhdanSupercuspidalGeneric → MackeyCompactInductionSupercuspidal → EllipticIsCompactInduction → MackeyDiagonalEigenvector
+end ArtinGalois.EllipticWhittakerLocal

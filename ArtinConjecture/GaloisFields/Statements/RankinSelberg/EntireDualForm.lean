@@ -1,0 +1,8 @@
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.EntireBoundedConductor
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.FamilyConductorBound
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.EulerProductTempered
+set_option autoImplicit false
+noncomputable section
+namespace ArtinGalois.InducedOftenGood
+def EntireOfFixedDualMatch : Prop := ArtinGalois.FamilyConductorBounds.EntMatchL2 → ArtinGalois.EntirenessBoundedConductor.EntRankW → ArtinGalois.FamilyConductorBounds.FixCondF → EntirenessOfTempered
+end ArtinGalois.InducedOftenGood

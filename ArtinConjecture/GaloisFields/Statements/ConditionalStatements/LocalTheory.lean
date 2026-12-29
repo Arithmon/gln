@@ -1,0 +1,6 @@
+import ArtinConjecture.GaloisFields.Statements.LocalConstants.InducedCharacterStatements
+import ArtinConjecture.GaloisFields.Statements.BaseChange.AbelianCharacters
+set_option autoImplicit false
+namespace ArtinGalois.ConditionalReductions
+def ParameterMatchOfCharacters : Prop := ArtinGalois.AbelianExtensionCharacters.StepChars → ArtinGalois.LocalConstantInductionReductions.ParameterMatchOfLocalConstants
+end ArtinGalois.ConditionalReductions

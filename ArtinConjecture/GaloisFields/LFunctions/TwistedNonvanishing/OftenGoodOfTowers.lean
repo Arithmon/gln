@@ -1,0 +1,6 @@
+import ArtinConjecture.GaloisFields.LFunctions.TwistedNonvanishing.OftenGood
+set_option autoImplicit false
+noncomputable section
+namespace ArtinGalois.OftenGoodReduction
+def OftenGoodOfFamilyProp : Prop := ArtinGalois.TwistedNonvanishingTowers₂.TowerMembersOftenGood → ArtinGalois.TwistedNonvanishingTowers₂.InducedOftenGoodPrimeRank
+end ArtinGalois.OftenGoodReduction

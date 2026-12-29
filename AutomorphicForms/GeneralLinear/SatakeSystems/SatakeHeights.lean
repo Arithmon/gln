@@ -1,0 +1,14 @@
+import AutomorphicForms.GeneralLinear.SatakeSystems.AnalyticProperties
+import AutomorphicForms.GeneralLinear.Background.RamanujanUnramified
+import AutomorphicForms.GeneralLinear.Background.ExponentsIndependentOfPlace
+
+open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Set Metric
+open scoped ComplexConjugate Classical NNReal ENNReal Pointwise
+
+noncomputable section
+namespace GeneralLinearForms.SatakeSystems
+open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.DirichletAnalysis
+
+def St_Hts : Prop := SatakeExponentsPlaceIndependent
+
+end GeneralLinearForms.SatakeSystems

@@ -1,0 +1,6 @@
+import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.HeckeOperatorsL2
+import ArtinConjecture.GaloisFields.Statements.Orbits.NoncontributingOrbit
+set_option autoImplicit false
+namespace ArtinGalois.AutomorphicHeckeAnalysis.Vn
+def IrrelevantOrbitVanishingReduction : Prop := ArtinGalois.AutomorphicHeckeAnalysis.OBad.NoncontributingOrbitVanishing₂ → OrbitVanishingOfUnimodular
+end ArtinGalois.AutomorphicHeckeAnalysis.Vn

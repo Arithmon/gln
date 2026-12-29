@@ -1,0 +1,6 @@
+import ArtinConjecture.SolubleLayers.LinearMethod.FixedPrimes.ThetaDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.Statement
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Defs
+import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Systems.KuriharaFormsDefs
+namespace ArtinSoluble.L.Fix
+end ArtinSoluble.L.Fix

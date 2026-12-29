@@ -1,0 +1,7 @@
+import ArtinConjecture.GaloisFields.Statements.Occurrence.LevelConjugation
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.RegularAlgebraicWeight
+set_option autoImplicit false
+namespace ArtinGalois.CuspidalOccurrence
+open ArtinGalois.CuspidalCohomologyInputs
+def OccurrenceInLowestDegreeOfSome : Prop := OccurrenceInSomeDegree → OccurrenceForSatakeEquivalentForm → LocEx → FixLocX → CoefficientModuleIsAlgebraic → RegularAlgebraicModelOfHasWeight → OccurrenceInDegreeBeta
+end ArtinGalois.CuspidalOccurrence

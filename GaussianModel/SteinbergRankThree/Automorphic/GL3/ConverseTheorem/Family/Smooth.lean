@@ -1,0 +1,4 @@
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Smooth.Flow
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Smooth.Basic
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Smooth.SmoothnessComparison
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Smooth.Bounds

@@ -1,0 +1,7 @@
+import AnabelianGeometry.ProPGrothendieckConjecture.FourPuncturedLine.ConditionalAssembly
+import AnabelianGeometry.ProPGrothendieckConjecture.FourPuncturedLine.Tower.LiftingStep
+import AnabelianGeometry.ProPGrothendieckConjecture.FourPuncturedLine.KummerCovering.DihedralLift
+
+namespace ProPGrothendieck.FourPuncturedLine
+theorem statementsWithoutReductionTheory_holds : StatementsWithoutReductionTheory := statementsWithoutReductionTheory_of G.b0_of K.nr_of
+end ProPGrothendieck.FourPuncturedLine

@@ -1,0 +1,14 @@
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.FromFiniteLevels
+import AnabelianGeometry.Foundations.TraceFormula.FiniteLevels.FreeProLTrace
+import AnabelianGeometry.Foundations.Curves.FrobeniusFixedPlaces.Main
+
+namespace PadicSections
+namespace G
+namespace CurveTraceFormulaUnconditional
+
+theorem curveTraceFormula_holds : PadicSections.G.CurveTraceFormula.Stmt :=
+  PadicSections.G.TraceFormulaFromFiniteLevels.of_C12 PadicSections.G.finiteLevelCocycleTrace_holds PadicSections.G.layerTraceOrbitCount_holds
+
+end CurveTraceFormulaUnconditional
+end G
+end PadicSections

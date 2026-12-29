@@ -1,0 +1,2 @@
+import ArtinConjecture.AllFields.BaseChange.IntersectionLength.EquivariantParameters
+import ArtinConjecture.AllFields.BaseChange.IntersectionLength.TorusPrime

@@ -1,0 +1,5 @@
+import ArtinConjecture.GaloisFields.Statements.MassFormula.IsotypicProjection
+set_option autoImplicit false
+namespace ArtinGalois.BaseChangeLemmaOfInputs
+def GlobalIdentityOfResiduePositive : Prop := ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces.ResPos → ArtinGalois.AutomorphicHeckeAnalysis.SpectralProjectionPieces.Glob
+end ArtinGalois.BaseChangeLemmaOfInputs

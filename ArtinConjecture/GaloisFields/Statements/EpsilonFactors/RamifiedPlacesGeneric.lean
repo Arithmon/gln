@@ -1,0 +1,6 @@
+import ArtinConjecture.GaloisFields.Statements.EpsilonFactors.ConstantOnRamifiedPlaces
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.UniquenessFixedParameters
+set_option autoImplicit false
+namespace ArtinGalois.AutomorphicHeckeAnalysis.EpsilonConstancyGeneric
+def OnSd9J2 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniquenessFixedData.ParGen → ArtinGalois.AutomorphicHeckeAnalysis.EpsilonProductConstancy.EpsConstS → ArtinGalois.AutomorphicHeckeAnalysis.SupercuspidalFamilyLocalValue.StandardSystemSupercuspidalMean
+end ArtinGalois.AutomorphicHeckeAnalysis.EpsilonConstancyGeneric

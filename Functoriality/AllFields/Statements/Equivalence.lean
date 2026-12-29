@@ -1,0 +1,1 @@
+import Functoriality.Statements.AutomorphicForms.AdjointLift.Equidistribution

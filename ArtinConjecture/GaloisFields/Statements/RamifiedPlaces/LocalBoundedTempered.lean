@@ -1,0 +1,6 @@
+import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.LocalProperties
+set_option autoImplicit false
+noncomputable section
+namespace ArtinGalois.LocalBoundedTempered
+def LocalBoundedOfTempered : Prop := ArtinGalois.InducedDatumApproximation.TemperedAtUnramifiedPlaces → ArtinGalois.DeepLocalFacts.LocBddS
+end ArtinGalois.LocalBoundedTempered

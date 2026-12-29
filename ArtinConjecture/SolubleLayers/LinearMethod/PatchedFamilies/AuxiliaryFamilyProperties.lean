@@ -1,0 +1,6 @@
+import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SpectralAnalyticity
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
+import ArtinConjecture.GaloisFields.Statements.AuxiliaryFamily.Patching
+namespace ArtinSoluble.L.PatchedFamilies
+
+end ArtinSoluble.L.PatchedFamilies

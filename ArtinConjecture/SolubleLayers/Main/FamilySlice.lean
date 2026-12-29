@@ -1,0 +1,4 @@
+import ArtinConjecture.SolubleLayers.Main.Defs
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.StatementOrdinary
+namespace ArtinSoluble.Main
+end ArtinSoluble.Main

@@ -1,0 +1,3 @@
+import GaussianModel.SteinbergRankThree.Adic.SupportDisjointness
+import GaussianModel.SteinbergRankThree.Adic.Douglas
+import GaussianModel.SteinbergRankThree.Adic.SaturatedComplete

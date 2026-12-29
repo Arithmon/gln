@@ -1,0 +1,6 @@
+import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part12
+import ArtinConjecture.GaloisFields.Statements.CuspForms.ModerateGrowthBounded
+set_option autoImplicit false
+namespace ArtinGalois.ConditionalImplications
+def SpectralBoundOfCuspidalBound : Prop := ArtinGalois.AutomorphicHeckeAnalysis.CuspidalModerateGrowthBound.CuspBd → ArtinGalois.ConditionalImplications.SpectralBoundOfCompactBound
+end ArtinGalois.ConditionalImplications

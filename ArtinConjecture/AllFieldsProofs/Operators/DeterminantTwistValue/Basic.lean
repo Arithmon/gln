@@ -1,0 +1,5 @@
+import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.EigenfunctionValue
+import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.IsotypicSum
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.TensorMapFactor
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3

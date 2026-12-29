@@ -1,0 +1,4 @@
+import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.Main
+import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
+
+theorem ReciprocityAllWeights.LocalGlobalCompatibility.semistablePlaces : ReciprocityAllWeights.LocalGlobalCompatibility.SemistablePlaces := ReciprocityAllWeights.LocalGlobalCompatibility.semistablePlaces_of LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal

@@ -1,0 +1,12 @@
+import Mathlib
+import AnabelianGeometry.Foundations.Curves.ArtinSchreierFamily.OfTraceFormula
+import AnabelianGeometry.Foundations.TraceFormula.PicardTorsion.Main
+
+namespace PadicSections
+namespace G
+
+theorem hhodd_holds : ArtinSchreierFamilyOddPrime :=
+  artinSchreierFamilyOddPrime_of_traceFormula FrobeniusTraceFormula.traceFormulaModPrimePower_holds
+
+end G
+end PadicSections
