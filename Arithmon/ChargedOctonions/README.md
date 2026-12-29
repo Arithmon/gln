@@ -23,3 +23,29 @@ Python tests require SymPy 1.14.0 for the matrix controls (the witness generator
 The arithmetic witness input is the 30 marked Hamming-code lattices with integral basis given by half the stored doubled rows. For each basis triple, the scalar numerator is the signed octonion product contracted against the third basis vector, with denominator 4. The Gram matrix (twice the usual Euclidean pairing) is integral unimodular, so coefficient denominator 1, 2 or 4 detects multiplication closure. For the 23 nonclosed markings choose `q=(ab) conjugate(c)` from actual basis triples with maximal trace denominator. Set A to left multiplication by q. Seeds have norm one; A has determinant one, preserves the perfect pairing, and satisfies A²−t A+I=0 with t=odd/2^d. The exact mod-2 rank-four certificate for 2^d A and the recurrence A^m=U_(m-1)A−U_(m-2)I (U_0=1,U_1=t,U_(k+1)=tU_k−U_(k-1)) give integral 2^(md)A^m with the same rank-four reduction for all m. Thus primes other than 2 are uncharged and the archimedean norm is uniformly bounded in the marked basis. This is the v0.7 input to the half-rank proof, not an assumption that all octonionic orders are classified in Lean.
 
 The first proof target after the finite controls is the native-degree end (adapt the existing Mor calculus rather than introduce new axioms): transfer IsMorphism to Lin.Map, compose charging twists, and prove the identity calibration. Then construct the actual Large sequence and prove its coefficient SizeLe and extraction identities in Lean. Keep finite receipts and the model-conditional statements distinct.
+
+## Stage 2: kernel-checked defect logic
+
+`DefectLogic.lean` proves three abstract, real-valued defect-calculus lemmas with the ordinary Lean axioms only: half-rank extraction, quantitative height lower bound, and minimum-charge lower bound at every spot. The finite-prime coordinate calibration, defect laws, scalar inverse and determinant identity are explicit hypotheses, not newly declared axioms. The file deliberately avoids pretending to instantiate native GLn's model. It compiles against pinned Mathlib with narrowly scoped imports. Run:
+```sh
+lake env lean Arithmon/ChargedOctonions/DefectLogic.lean
+```
+
+For connecting these premises to native `Lin.Map.Mor`, `prepare_native_probe.py` creates a standalone build probe from the 23 unmodified native source modules in the dependency cone plus the original manifest. It verifies source bytes against the pin and leaves the fork unchanged. The native imports use top-level `Mathlib`; therefore even this reduced build can require substantial CPU, RAM and disk. Do not equate this preparation, the finite certificate, or the defect-calculus proof with kernel verification of the full native bridge.
+```sh
+python3 Arithmon/ChargedOctonions/prepare_native_probe.py . /your/scratch/gln-probe
+cd /your/scratch/gln-probe
+lake exe cache get Mathlib
+lake build +GaussianModel.Foundations.ChargedBits.InitialAction +GaussianModel.Foundations.Slopes.Morphism
+```
+
+## Stage 2: marked matrix witnesses
+
+`MatrixWitness.lean` checks all 23 actual nonclosed seed certificates in Lean: raw basis triple to q numerator, norm one, odd reduced trace numerator, exact identity relating standard octonion multiplication to X=2^d A in the marked basis, integer quadratic recurrence, invariant Gram pairing, determinant 2^(8d), and rank-four reduction modulo 2 (row-span cardinality 16). The checks use `native_decide`, with its reported trust boundary. The exact index coverage of all nonclosed markings uses `decide` and no native computation axiom. This verifies the finite hypotheses used by the paper all-power proof, not the proof of that recurrence for all exponents.
+
+From the fork root, build the local certificate dependency without editing Lake:
+```sh
+mkdir -p .lake/build/lib/lean/Arithmon/ChargedOctonions
+lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/FiniteCertificate.olean Arithmon/ChargedOctonions/FiniteCertificate.lean
+LEAN_PATH=.lake/build/lib/lean lean Arithmon/ChargedOctonions/MatrixWitness.lean
+```

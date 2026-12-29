@@ -1,0 +1,3 @@
+'Arithmon.ChargedOctonions.DefectLogic.half_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.DefectLogic.half_height_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.DefectLogic.minimum_twist_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
