@@ -49,3 +49,17 @@ mkdir -p .lake/build/lib/lean/Arithmon/ChargedOctonions
 lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/FiniteCertificate.olean Arithmon/ChargedOctonions/FiniteCertificate.lean
 LEAN_PATH=.lake/build/lib/lean lean Arithmon/ChargedOctonions/MatrixWitness.lean
 ```
+
+## Stage 3: kernel-only recurrence and residue for all powers
+
+`KernelRecurrence.lean` checks the concrete rank-four row certificates (16 distinct binary combinations of four selected rows containing all eight rows), all 23 quadratic recurrences, the actual seed/left-action/Gram identities, and all 30 perfect Gram inverse certificates by ordinary `decide`, without using the imported `native_decide` theorem. Printed axiom dependencies are only `propext`.
+
+`PowerResidue.lean` proves that the integer quadratic relation reduces to idempotence modulo 2 when the trace numerator is odd and the denominator is even. Idempotence gives identical reduction for every positive power by induction. `WitnessPowerResidue.lean` connects this to the actual 23 matrices, with the concrete `Matrix (Fin 8) (Fin 8) ℤ` equations and parity hypotheses checked by ordinary `decide`. Its theorem `actual_witness_all_powers` is universal in the exponent and depends only on ordinary Lean axioms (printed in the log). This is not yet a formal Smith-valuation or height proof in the native GLn model, but the all-power residue condition required for the arithmetic extraction is now kernel checked, rather than extrapolated from the finite power tests.
+
+Replay after building the preceding FiniteCertificate dependency:
+```sh
+LEAN_PATH=.lake/build/lib/lean lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/MatrixWitness.olean Arithmon/ChargedOctonions/MatrixWitness.lean
+LEAN_PATH=.lake/build/lib/lean lean Arithmon/ChargedOctonions/KernelRecurrence.lean
+lake env lean -o .lake/build/lib/lean/Arithmon/ChargedOctonions/PowerResidue.olean Arithmon/ChargedOctonions/PowerResidue.lean
+lake env lean Arithmon/ChargedOctonions/WitnessPowerResidue.lean
+```
