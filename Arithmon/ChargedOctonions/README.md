@@ -100,3 +100,13 @@ cd Arithmon/ChargedOctonions/replay
 python gln_bounded_inverse_audit.py
 ```
 All 368 actual power controls and doubled-column negative controls pass, including m=5040; no factorial-size matrices are materialized.
+
+## Stage 6: trace calibration and shorter minimum-charge proof
+
+[TRACE_HEIGHT.md](TRACE_HEIGHT.md) gives a new exact graph-height calibration for the actual scalar reduced-trace sequence, with height $c=d\log 2$ in any FirstWorld(Q) model. A centered scalar Bezout relation extracts the pure dyadic scalar without attempting to invert a sequence of varying odd numerators. Static rational conjugacy of $A$ to $A^{-1}$ gives equal defects at every divisor. Their sum is the calibrated trace, so the positive height and minimum-divisor proof now bypasses rank-four extraction and the determinant polynomial entirely. The earlier rank-four integral left-inverse theorems remain useful independent arithmetic results. This is ordinary mathematics against the pinned model axioms, not a native Lean formalization.
+
+```sh
+cd Arithmon/ChargedOctonions/replay
+python gln_trace_height_audit.py
+```
+The replay constructs all 23 fixed rational involutions and checks 368 scaled conjugacies, exact scalar contractions, and nonprimitive negative controls. Generic quadratic conjugacy, scalar contraction, actual SizeLe and native defect calculus remain formalization targets.

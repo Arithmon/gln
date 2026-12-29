@@ -2,6 +2,8 @@
 Date: 2026-12-29. Source-pinned ordinary mathematical derivation, not yet Lean formalized.
 Source: [constantterm/gln, Challenge.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean), commit 9924a353b78b2920c20fdf585ae0e302d6206451, Git blob 5fce885445240d6c0f0cdb621c71ea8cbc56a400. See v0.7 for the exact definitions and precise marked-basis powers.
  
+**Later shorter route:** [TRACE_HEIGHT.md](TRACE_HEIGHT.md) derives the same matrix-height interval and minimum-charge theorem directly from the quadratic trace and static conjugacy to the inverse, and proves exact height for the scalar trace graph. The original matrix-extraction route is retained for comparison.
+
 ## Result
 
 Let a be the v0.7 sequence of n!/8 repeated blocks of A^(n!), A the left multiplication matrix of the prescribed unit q, in the marked integral basis of one of the 23 nonclosed lattices. The small indices n<4 can be filled with identity matrices. Let d=1 or 2 be the v0.2 seed's trace denominator exponent. For any model satisfying FirstWorld(Q) and any site s, put f=mat_s(a), G_f its unique graph, and D_0=d log(2) div(2).
