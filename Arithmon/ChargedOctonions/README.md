@@ -4,7 +4,7 @@ This is a focused, independent contribution on the Arithmon fork, not a claim ab
 
 * Pinned base: `9924a353b78b2920c20fdf585ae0e302d6206451`; Lean 4.34.1; Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`.
 * Native definitions match the relevant challenge export: `GaussianModel/Foundations/ChargedBits/LargeMatrices.lean` (factorial-sized sequence, not a linear-size substitute), `InitialAction.lean` (IsMorphism, FirstWorld), `GaussianModel/Foundations/Slopes/Morphism.lean` (native total graph maps and Mor.comp/add_const/add/mono), and `Slopes/Degree.lean` (deg, volume comparison).
-* `PROOF.md`: ordinary mathematical derivation against FirstWorld; exact minimal finite prime-divisor combination and positive graph-height lower bound for specified amplified sequences. The scalar extraction is proven by bounded integral Bezout combinations of maximal minors. The full sequence and all-power proof are not yet formalized in Lean.
+* `PROOF.md`: ordinary mathematical derivation against FirstWorld; exact minimal finite prime-divisor combination and positive graph-height lower bound for specified amplified sequences. The height is sharpened to the exact value (d/2) log 2 in `HALF_HEIGHT.md` (Stage 9). The scalar extraction is proven by bounded integral Bezout combinations of maximal minors. The elementary all-power identities and coefficient bounds are formalized in Stages 3–8; their native `Admissible`/`SizeLe`/`FirstWorld` interpretation and graph-degree results remain uncompiled.
 * `FiniteCertificate.lean`: finite integer checks on the 30 stored marked codes, their doubled integral bases, inverse Gram witnesses, and exact coefficient denominator profiles. `cases.all verify = true` uses `native_decide` (explicit trust in Lean's native evaluation, printed axiom); the 7/15/8 count and distinctness checks use kernel `decide`. This is not a Lean orbit-exhaustiveness proof or a construction of FirstWorld.
 * `replay/`: independent exact Python/Fraction/SymPy controls on the chosen seeds and amplified block identities, including negative tests. No giant factorial block matrices are allocated.
 
@@ -175,3 +175,40 @@ for mod in FiniteCertificate MatrixWitness ScalarContraction WitnessTraceContrac
 done
 ```
 For a restricted filesystem, set `XDG_CACHE_HOME` to a writable directory.
+
+## Stage 9: exact half height by swap and sum
+
+[HALF_HEIGHT.md](HALF_HEIGHT.md) proves a generic lemma against the pinned `Degrees`
+axioms: for any additive automorphism f such that f and f⁻¹ are both morphisms at
+one twist P ≥ 0, `2·ht(G_f) ≤ ddeg(P)` and `ht(G_f⁻¹) = ht(G_f)`. Combined with the
+Stage 6 trace lower bound, the matrix graph height of the actual witnesses is exact:
+
+| marking class | count | ht(G_f) |
+|---|---|---|
+| closed (d = 0) | 7 | 0 |
+| nonclosed, d = 1 | 15 | (1/2) log 2 |
+| nonclosed, d = 2 | 8 | log 2 |
+
+This replaces the interval `(d/2) log 2 ≤ ht(G_f) ≤ d log 2` of Stages 1 and 6. At
+the minimal divisor both graph degrees, forward and backward, are saturated. The
+existing minimality proof uses conjugator J for arbitrary twists E; for the height
+at E = 0 the coordinate swap suffices.
+
+Status, to be kept distinct:
+* `HalfHeight.lean` is an abstract inequality skeleton in core Lean (no Mathlib, no
+  native import). The `exact` applications, `vol`/`ht` identities and the two
+  `IsMorphism` statements are explicit premises, as in `DefectLogic.lean`. Printed
+  axioms in [half_height.log](half_height.log) are the three standard ones.
+* The derivation of those premises from `Degrees` is ordinary mathematics. The independent review found a shorter native route via `deg_sup_sup` on one graph with opposing twists (see HALF_HEIGHT.md §1a).
+* `TraceArchBound.factorial_bounds` supplies the coefficient estimates for A^(n!)
+  and its inverse, but the `Spot.abs`/`Admissible`/`SizeLe` link to `mat_morphism`
+  is still not compiled. No native graph-height theorem is claimed checked in Lean.
+
+```sh
+lean Arithmon/ChargedOctonions/HalfHeight.lean
+cd Arithmon/ChargedOctonions/replay
+python3 gln_half_height_audit.py
+```
+The replay checks the premises, their saturation and the value c/2 in an exact
+2-adic lattice model of the 23 actual witnesses (299 powers, with negative
+controls). It is a consistency check, not a `FirstWorld` model.

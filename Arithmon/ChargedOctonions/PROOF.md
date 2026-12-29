@@ -4,17 +4,19 @@ Source: [constantterm/gln, Challenge.lean](https://github.com/constantterm/gln/b
  
 **Later shorter route:** [TRACE_HEIGHT.md](TRACE_HEIGHT.md) derives the same matrix-height interval and minimum-charge theorem directly from the quadratic trace and static conjugacy to the inverse, and proves exact height for the scalar trace graph. The original matrix-extraction route is retained for comparison.
 
+**Stage 9 sharpening:** [HALF_HEIGHT.md](HALF_HEIGHT.md) closes the height interval stated below: under the same conditions ht(G_f) = (d/2) log(2) exactly. The interval and its Lipschitz upper bound are kept in §5 as the original v0.8 argument.
+
 ## Result
 
-Let a be the v0.7 sequence of n!/8 repeated blocks of A^(n!), A the left multiplication matrix of the prescribed unit q, in the marked integral basis of one of the 23 nonclosed lattices. The small indices n<4 can be filled with identity matrices. Let d=1 or 2 be the v0.2 seed's trace denominator exponent. For any model satisfying FirstWorld(Q) and any site s, put f=mat_s(a), G_f its unique graph, and D_0=d log(2) div(2).
+Let a be the v0.7 sequence of n!/8 repeated blocks of A^(n!), A the left multiplication matrix of the prescribed unit q, in the marked integral basis of one of the 23 nonclosed lattices. For n≥8 use the factorial block form of RationalTraceBridge; smaller indices may be filled with identity matrices. Using n≥4 instead gives an eventually equal sequence, hence the same action by mat_congr. Let d=1 or 2 be the v0.2 seed's trace denominator exponent. For any model satisfying FirstWorld(Q) and any site s, put f=mat_s(a), G_f its unique graph, and D_0=d log(2) div(2).
 
 **Theorem.** For a finitely supported real divisor combination E of the model's prime divisors (including the infinite spot),
     IsMorphism(f,E) iff E >= D_0.
 In particular the least allowable divisor is exactly D_0, not just a sufficient bound. For an arbitrary divisor E of the model the necessary condition is ddeg((D_0-E)^+)=0. Using the source's volume Lipschitz theorem (11367), this is also sufficient. This is the natural order modulo degree-null positive divisors; do not identify two different raw divisors unless that order is faithful.
 
 Moreover the existence of the model and its axioms force
-    (d/2) log(2) <= ht(G_f) <= d log(2),
-where the lower bound uses the model axioms alone and the upper bound uses the separate volume Lipschitz theorem at 11367. In the 7 closed markings, each of the v0.2 unit seeds has ht(G_f)=0 and least divisor 0. For the 15 d=1 nonclosed witnesses and the 8 d=2 witnesses the graph height is strictly positive. The lower bound, from the rank-four extraction below, is independent of archimedean coefficient costs. The two positive intervals can meet at log(2), so height alone is not claimed to separate d=1 from d=2; the minimum divisor does.
+    ht(G_f) = (d/2) log(2),
+where the lower bound uses the model axioms alone (§5) and the matching upper bound is the swap-and-sum lemma of HALF_HEIGHT.md, which needs f and its inverse to be morphisms at D_0. The original v0.8 upper bound d log(2), from the separate volume Lipschitz theorem at 11367, is weaker and no longer needed. In the 7 closed markings, each of the v0.2 unit seeds has ht(G_f)=0 and least divisor 0. For the 15 d=1 nonclosed witnesses the graph height is (1/2) log(2), and for the 8 d=2 witnesses it is log(2). The lower bound, from the rank-four extraction below, is independent of archimedean coefficient costs. The three values 0, (1/2) log(2) and log(2) are distinct, so on these witnesses height alone separates the closed, d=1 and d=2 classes, as the minimum divisor does.
 
 The results are for **the particular amplified sequences and marked witnesses**, not the original static tensor as a Lin.Sub or an identification of ATG P_v with this height. FirstWorld existence (14917–14918,16669) is a source theorem/assumption here, not independently proved or kernel-checked.
 
@@ -88,9 +90,9 @@ Now put E=0 in section 3, not assuming IsMorphism(f,0). Its defect is exactly ht
       = Delta(id,C_inf+Q-P)
       <= Delta(mat(S),C_inf)
       <= 2 ht(G_f).
-Disjointness of the archimedean and 2-adic prime divisors is essential: shrinking the bound at 2 cannot be compensated by increased cost at infinity. For the upper bound, IsMorphism(f,P) gives ht(G_f)<=vol((0,P),G_f), and the difference from vol((0,0),G_f)=0 is <=Dg(P)=c by 11367. Hence c/2 <= height <= c. This is **a lower bound on the model graph's actual height**, not only a lower bound on a selected coefficient norm, and it excludes zero even if graph-divisor order has degree-null ambiguities.
+Disjointness of the archimedean and 2-adic prime divisors is essential: shrinking the bound at 2 cannot be compensated by increased cost at infinity. For the upper bound, IsMorphism(f,P) gives ht(G_f)<=vol((0,P),G_f), and the difference from vol((0,0),G_f)=0 is <=Dg(P)=c by 11367. Hence c/2 <= height <= c from this section alone; HALF_HEIGHT.md improves the upper bound to c/2, so height = c/2. The lower bound is **a lower bound on the model graph's actual height**, not only a lower bound on a selected coefficient norm, and it excludes zero even if graph-divisor order has degree-null ambiguities.
 
-No assertion of exact graph height c/2 for A is made. Neither square-root norms, ATG P_v, nor physics constants follow. The lower bound is not a finite-test inference: the exact finite checks certify the input rank-four condition, after which the recurrence and extraction argument cover all powers.
+The exact graph height c/2 for A is not proved in this file: it is the Stage 9 result of HALF_HEIGHT.md, an ordinary derivation under the same conditions. Neither square-root norms, ATG P_v, nor physics constants follow. The lower bound is not a finite-test inference: the exact finite checks certify the input rank-four condition, after which the recurrence and extraction argument cover all powers.
 
 ## 6. Reproduction and controls
 

@@ -114,6 +114,10 @@ $$\Delta(h,E)\le2\Delta(f,E),\qquad
 At zero twist this proves $\mathrm{ht}(G_f)\ge c/2$.
 The previous SizeLe $P$ upper bound on the actual matrix sequence
 and volume Lipschitz theorem give $\mathrm{ht}(G_f)\le c$.
+[HALF_HEIGHT.md](HALF_HEIGHT.md) (Stage 9) sharpens this upper bound to $c/2$,
+hence $\mathrm{ht}(G_f)=c/2$. At zero twist the coordinate swap alone already
+gives $\Delta(g,0)=\Delta(f,0)$; the existing proof uses the conjugator $J$ only for the
+arbitrary twists $E$ of the minimum-charge argument below.
 
 For minimum charge, assume $\Delta(f,E)=0$. Then also
 $\Delta(g,E)=0$, so composition $gf=\mathrm{id}$ gives
@@ -138,12 +142,15 @@ amplified matrix has SizeLe $P$. Thus the prior conclusions
 survive with strictly fewer arithmetic hypotheses:
 
 * exact height of the scalar reduced-trace graph is $d\log 2$;
-* matrix graph height lies between $(d/2)\log 2$ and $d\log 2$;
+* matrix graph height equals $(d/2)\log 2$, with the lower bound proved here
+  and the upper bound in HALF_HEIGHT.md: $0$, $\tfrac12\log 2$ and $\log 2$ for
+  the closed, $d=1$ and $d=2$ classes;
 * the least finite-prime divisor for the matrix action is $P$.
 
 The first is a new exact graph-height calibration; the latter two
-are a simplification of the previous conditional result, not a new
-claim of exact matrix graph height. All statements are conditional
+are a simplification of the previous conditional result. The exact
+matrix graph height is a Stage 9 result (HALF_HEIGHT.md), not a
+consequence of this file alone. All statements are conditional
 on the same native FirstWorld degree axioms as PROOF.md. This proof
 does not identify the original signed trilinear tensor with a
 native Lin.Sub or an automorphy result.

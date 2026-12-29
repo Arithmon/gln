@@ -1,0 +1,7 @@
+'Arithmon.ChargedOctonions.HalfHeight.saturatedSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.HalfHeight.backward_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.HalfHeight.two_ht_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.HalfHeight.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.HalfHeight.inverse_height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.HalfHeight.two_ht_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.HalfHeight.half_height_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
