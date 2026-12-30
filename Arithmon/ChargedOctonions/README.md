@@ -77,14 +77,16 @@ gives its converse.
 
 Pinned upstream commit: 9924a353b78b2920c20fdf585ae0e302d6206451.
 Lean 4.34.1; Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
-The [full-source verification receipt](full_replay.log) records compilation of
-23 upstream dependency modules with their original import headers, and 16
-contributed Lean modules in the theorem dependency cone. The receipt was
-obtained after cache preparation and a resumed driver run, with recompilation
-of the final corrected module. It also records seven separately compiled
-supplementary modules from the archived development snapshot. The 16 contributed
-source files here are unchanged from that verification; they passed with
-warnings treated as errors.
+The [full-source verification receipt](full_replay.log) records a clean,
+end-to-end run on commit `7add1b45c2d65dfe02812ddbacb632c56d9c526f`,
+starting with a fresh checkout and an empty reproduction workspace. The driver
+completed in a single invocation without `--resume` (8 minutes 13 seconds),
+using the pinned prebuilt Mathlib cache. All 23 upstream dependency modules
+were compiled with their original import headers, and all 16 contributed
+Lean modules passed with warnings treated as errors. All four exact arithmetic
+replays passed. The receipt includes SHA-256 hashes of the compiled sources,
+reproduction scripts and replay inputs. The previous development verification,
+including seven supplementary modules, remains available in the archive.
 
 The native theorems depend only on the standard Lean axioms
 `propext`, `Classical.choice`, and `Quot.sound`. The finite checks
