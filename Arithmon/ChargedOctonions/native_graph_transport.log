@@ -1,0 +1,36 @@
+Arithmon/ChargedOctonions/NativeGraphTransport.lean:15:0: warning: automatically included section variable(s) unused in theorem `Arithmon.ChargedOctonions.NativeGraphTransport.graph_as_pair`:
+  [Ranked L]
+  [Degrees L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Ranked L] [Degrees L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Arithmon/ChargedOctonions/NativeGraphTransport.lean:63:0: warning: automatically included section variable(s) unused in theorem `Arithmon.ChargedOctonions.NativeGraphTransport.shear_apply`:
+  [Ranked L]
+  [Degrees L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Ranked L] [Degrees L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Arithmon/ChargedOctonions/NativeGraphTransport.lean:74:0: warning: automatically included section variable(s) unused in theorem `Arithmon.ChargedOctonions.NativeGraphTransport.post_apply`:
+  [Ranked L]
+  [Degrees L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Ranked L] [Degrees L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Arithmon/ChargedOctonions/NativeGraphTransport.lean:109:0: warning: automatically included section variable(s) unused in theorem `Arithmon.ChargedOctonions.NativeGraphTransport.inverse_graph`:
+  [Ranked L]
+  [Degrees L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Ranked L] [Degrees L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Arithmon.ChargedOctonions.NativeGraphTransport.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeGraphTransport.shear_mor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeGraphTransport.post_mor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeGraphTransport.height_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeGraphTransport.inverse_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeGraphTransport.half_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

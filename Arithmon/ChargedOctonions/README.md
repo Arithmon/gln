@@ -285,3 +285,84 @@ lean -DautoImplicit=false Arithmon/ChargedOctonions/NativeLargeBridge.lean
 A clean full native build must instead import the original upstream file
 without the probe on its search path. Do not mix the probe's `.olean`
 with a full native build.
+
+## Stage 11: native conditional FirstWorld height and minimum-charge theorem (v1.0 candidate)
+
+`NativeGraphTransport.lean` proves degree transport on total graphs under
+a native morphism preserving the first coordinate, plus the native addition
+height bound, inverse-graph exchange, and the half-height upper bound by
+`deg_sup_sup`.
+
+`NativeFirstWorldHeight.lean` now proves, in the actual `FirstWorld ℚ L`
+interface, for every one of the 23 specified nonclosed witnesses and every
+site, conditional on the given FirstWorld model:
+
+- `native_graph_height`: the graph of the amplified left action has
+  height exactly `(d * log 2) / 2` (15 witnesses at d=1, eight at d=2);
+- `trace_height_exact`: the scalar reduced-trace graph has height exactly
+  `d * log 2`;
+- `native_charge_iff`: the **original** `IsMorphism` predicate at any
+  divisor E is equivalent to `ddeg (0 ⊔ (P-E)) = 0`, where
+  `P=d log(2) · div(p₂)`. This does not assume faithful positivity of
+  divisor degree.
+- `zero_height_of_neutral_charge`: every genuinely zero-charged action
+  has height zero. The seven closed markings' finite check is separate;
+  this theorem does not choose or formally classify all their unit words.
+
+The lower bound uses a known charged shear
+`(u,v) ↦ (u,xv+yu)` and the known signed inverse scalar, transporting the
+trace graph to the identity graph. Its degree at twist `2F-P` is exactly
+`-d log 2`. This avoids formalizing general quantitative defects.
+For the minimum divisor, the neutral conjugator transfers a proposed
+morphism of A to its inverse, the two compositions force zero negative-part
+degree, and the same scalar contraction forces the remaining prime charge.
+Sufficiency is exactly the native volume Lipschitz bound, including
+degree-null positive differences. The upper height bound is the independent
+swap-and-sum insight of Claude's Stage 9, in the shorter native
+submodularity form.
+
+**Verification scope.** All 23 native source modules in the import cone
+were compiled in an isolated targeted project. Each source was verified
+byte-for-byte against the pinned base `9924a353...`; only the three
+`import Mathlib` headers were replaced by a sufficient list of pinned
+Mathlib imports. No declarations, proof bodies, model fields or axioms
+were replaced; this is no longer the Large prefix probe. The actual
+native `FirstWorld`, `Lin.Map.Mor`, `Degrees`, `Large` and all supporting
+theorems were compiled. Both new modules and the entire arithmetic chain
+were then compiled with Lean 4.34.1, `autoImplicit=false`. See
+`native_large_full_body.log`, `native_graph_transport.log`,
+`native_firstworld_height.log`. The two top-level native theorems depend
+only on `propext`, `Classical.choice`, and `Quot.sound` as printed by Lean.
+The FirstWorld model is an explicit parameter; we do **not** establish or
+recheck its existence. The original, unchanged umbrella-import build and
+independent reproduction by another reader remain the release-review gate.
+
+Reproduce with the isolated targeted project and pinned dependencies from
+Stages 8–10 (not the prefix-probe .oleans). The checkout must contain the
+pinned commit object (fetch it if using a shallow clone):
+
+```sh
+python3 Arithmon/ChargedOctonions/prepare_native_targeted_probe.py "$CHECKOUT" "$PWD"
+lake exe cache get Mathlib.Tactic Mathlib.NumberTheory.NumberField.House \
+  Mathlib.NumberTheory.NumberField.Completion.FinitePlace \
+  Mathlib.NumberTheory.Padics.HeightOneSpectrum \
+  Mathlib.MeasureTheory.Measure.Haar.Unique Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar \
+  Mathlib.MeasureTheory.Function.L2Space Mathlib.Topology.Maps.Proper.CompactlyGenerated \
+  Mathlib.Topology.MetricSpace.IsometricSMul Mathlib.LinearAlgebra.Finsupp.LinearCombination \
+  Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.Data.Matrix.Block \
+  Mathlib.LinearAlgebra.Matrix.Reindex Mathlib.Analysis.SpecialFunctions.ExpDeriv \
+  Mathlib.Topology.Algebra.Group.OpenMapping
+lean -DautoImplicit=false -o ArithmonNativeImports.olean ArithmonNativeImports.lean
+while read -r m; do
+  f=${m//./\/}
+  lean -DautoImplicit=false -Dlinter.all=false -o "$f.olean" "$f.lean" || exit 1
+done < native-order.txt
+# After building the arithmetic modules (Stages 8-10):
+for m in NativeLargeBridge NativeGraphTransport NativeFirstWorldHeight; do
+  lean -DautoImplicit=false -o Arithmon/ChargedOctonions/$m.olean \
+    Arithmon/ChargedOctonions/$m.lean || exit 1
+done
+```
+
+All generated native copies live only in the isolated verification project;
+no upstream core file is modified in this branch.

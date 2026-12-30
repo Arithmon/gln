@@ -1,0 +1,43 @@
+Arithmon/ChargedOctonions/NativeFirstWorldHeight.lean:156:0: warning: automatically included section variable(s) unused in theorem `Arithmon.ChargedOctonions.NativeFirstWorldHeight.identity_graph`:
+  [Ranked L]
+  [Degrees L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Ranked L] [Degrees L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Arithmon/ChargedOctonions/NativeFirstWorldHeight.lean:182:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Arithmon/ChargedOctonions/NativeFirstWorldHeight.lean:321:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.asMap_mor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.action_mor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.action_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.action_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.trace_height_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.matrix_height_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.charge_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.charge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.trace_height_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.zero_height_of_neutral_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.native_charge_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.NativeFirstWorldHeight.native_graph_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
