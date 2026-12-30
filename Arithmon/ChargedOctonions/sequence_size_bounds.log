@@ -1,0 +1,50 @@
+Arithmon/ChargedOctonions/RationalPlaceBounds.lean:56:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Arithmon/ChargedOctonions/RationalPlaceBounds.lean:58:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'Arithmon.ChargedOctonions.RationalPlaceBounds.twoPrime_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalPlaceBounds.abs_two_at_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalPlaceBounds.abs_two_elsewhere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.RationalPlaceBounds.house_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.RationalPlaceBounds.finite_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmon/ChargedOctonions/FactorialSizeBounds.lean:52:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Arithmon/ChargedOctonions/FactorialSizeBounds.lean:67:32: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+Arithmon/ChargedOctonions/FactorialSizeBounds.lean:76:32: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+'Arithmon.ChargedOctonions.FactorialSizeBounds.inverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.FactorialSizeBounds.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.FactorialSizeBounds.sequence_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.FactorialSizeBounds.pair_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.ScalarSizeBounds.dyadic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.ScalarSizeBounds.dyadicInv_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.ScalarSizeBounds.signed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.ScalarSizeBounds.dyadic_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.TraceSequenceBounds.eventual_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.TraceSequenceBounds.trace_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.TraceSequenceBounds.contraction_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.TraceSequenceBounds.contraction_sizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmon/ChargedOctonions/StaticSizeBounds.lean:24:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+Arithmon/ChargedOctonions/StaticSizeBounds.lean:70:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+Arithmon/ChargedOctonions/StaticSizeBounds.lean:77:25: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+'Arithmon.ChargedOctonions.StaticSizeBounds.finite_bad_places' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.StaticSizeBounds.fixedLog_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.StaticSizeBounds.static_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmon.ChargedOctonions.StaticSizeBounds.static_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmon.ChargedOctonions.StaticSizeBounds.static_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

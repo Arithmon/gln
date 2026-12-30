@@ -212,3 +212,76 @@ python3 gln_half_height_audit.py
 The replay checks the premises, their saturation and the value c/2 in an exact
 2-adic lattice model of the 23 actual witnesses (299 powers, with negative
 controls). It is a consistency check, not a `FirstWorld` model.
+
+## Stage 10: actual rational places and the Large interface
+
+The elementary arithmetic of the trace route is now connected to the literal
+place functions used by `Spot.abs`, including **signed** rates.
+
+- `RationalPlaceBounds.lean` identifies the prime over 2 by Mathlib's
+  `Rat.HeightOneSpectrum.primesEquiv`, checks its ideal and norm, proves
+  `adicAbv ℚ p₂ 2 = 1/2` and `adicAbv ℚ p 2 = 1` for every other prime, and
+  proves the rational house formula. No p-adic normalization is supplied
+  as a premise.
+- `FactorialSizeBounds.lean` defines both true factorial sequences (identity
+  at n < 8), proves that they are mutual inverses at **all** indices, and
+  gives both all-index finite-support exponential envelopes and eventual
+  charge `P = d log(2) · δ₂`.
+- `ScalarSizeBounds.lean` proves exact place values and bounds for the
+  dyadic scalar S and inverse. In particular S has signed charge P−F, and
+  S⁻¹ has F−P, where F = d log(2) · δ∞. A supported constant factor is absorbed
+  by any strictly positive exponential slack even for negative rates.
+- `TraceSequenceBounds.lean` fixes the bounded integer Bezout choices at
+  every index, proves the trace equality eventually and x·trace+y=S at
+  every index, and gives the charges P, F, F for trace, x, y.
+- `StaticSizeBounds.lean` proves zero eventual charge for **every** fixed
+  rational 8-by-8 matrix, with finite support of the all-index envelope
+  established by ideal divisibility. This handles the actual conjugators
+  even with odd prime denominators. J²=1 and JA=BJ hold at every index.
+
+All five modules were compiled with Lean 4.34.1 and the pinned Mathlib
+revision, without the native model; see `sequence_size_bounds.log`. Their
+printed theorem dependencies are exactly the three standard axioms.
+These are the expanded Admissible and SizeLe predicates for the actual
+factorial sequences, not assumptions of any local-value calibration.
+
+### Native Large prefix probe (not the full native import cone)
+
+`NativeLargeBridge.lean` imports the genuine upstream module name and packs
+the eight sequences as native `Large ℚ` elements with their exact proved
+`SizeLe` bounds. Its identities are in the native subring, with the
+appropriate eventual equality for the trace. To test it within a small
+environment, `prepare_large_prefix_probe.py` verifies the entire
+`LargeMatrices.lean` source hash at the pinned base, materializes its
+unchanged prefix (all definitions and proofs of Spot, Admissible, SizeLe
+and Large), and substitutes targeted imports for the full import cone.
+It omits only the trailing `LargeMatrices` model structure and closes
+the namespace. No alternative norm, ring definition, or axiom is used.
+The prefix and adapter compiled with `autoImplicit=false`; the log is
+`native_large_prefix.log`. This is a source-pinned **prefix probe**, NOT a
+compilation against the complete upstream module or FirstWorld.
+The full native imports and graph-degree theorem remain the v1.0 gate.
+
+Reproduce in the targeted project from Stage 8, adding these cache roots:
+
+```sh
+lake exe cache get Mathlib.NumberTheory.NumberField.House \
+  Mathlib.NumberTheory.NumberField.Completion.FinitePlace \
+  Mathlib.NumberTheory.Padics.HeightOneSpectrum \
+  Mathlib.Analysis.SpecialFunctions.Log.Basic \
+  Mathlib.Analysis.SpecialFunctions.ExpDeriv
+for mod in RationalPlaceBounds FactorialSizeBounds ScalarSizeBounds \
+  TraceSequenceBounds StaticSizeBounds; do
+  lean -DautoImplicit=false -o Arithmon/ChargedOctonions/$mod.olean \
+    Arithmon/ChargedOctonions/$mod.lean || exit 1
+done
+# CHECKOUT is the exact fork checkout, PWD is the separate targeted workspace.
+python3 Arithmon/ChargedOctonions/prepare_large_prefix_probe.py "$CHECKOUT" "$PWD"
+lean -DautoImplicit=false -o GaussianModel/Foundations/ChargedBits/LargeMatrices.olean \
+  GaussianModel/Foundations/ChargedBits/LargeMatrices.lean
+lean -DautoImplicit=false Arithmon/ChargedOctonions/NativeLargeBridge.lean
+```
+
+A clean full native build must instead import the original upstream file
+without the probe on its search path. Do not mix the probe's `.olean`
+with a full native build.
