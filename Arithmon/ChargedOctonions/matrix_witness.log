@@ -1,3 +1,0 @@
-'Arithmon.ChargedOctonions.MatrixWitness.allWitnesses' depends on axioms: [propext,
- allWitnesses._native.native_decide.ax_1_1]
-'Arithmon.ChargedOctonions.MatrixWitness.completeWitnessIndex' depends on axioms: [propext]

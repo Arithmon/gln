@@ -1,4 +1,0 @@
-'Arithmon.ChargedOctonions.WitnessPowerResidue.allConcrete' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Arithmon.ChargedOctonions.WitnessPowerResidue.actual_witness_all_powers' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

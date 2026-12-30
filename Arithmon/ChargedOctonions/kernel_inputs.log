@@ -1,4 +1,0 @@
-'Arithmon.ChargedOctonions.KernelRecurrence.allRankCertificates' depends on axioms: [propext]
-'Arithmon.ChargedOctonions.KernelRecurrence.allSeedInputs' depends on axioms: [propext]
-'Arithmon.ChargedOctonions.KernelRecurrence.allPerfectGram' depends on axioms: [propext]
-'Arithmon.ChargedOctonions.KernelRecurrence.allRecurrences' depends on axioms: [propext]

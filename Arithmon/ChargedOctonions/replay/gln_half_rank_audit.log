@@ -1,5 +1,0 @@
-PASS: exact primitive numerators, Bezout identities and determinant controls {1: 240, 2: 128}
-PASS: nonprimitive negative controls 368 largest m 5040 seeds 23
-PASS: three literal dimension-24 coefficient extraction identities
-PASS: rank-four integral left inverses and complementary extraction {1: 240, 2: 128}
-PASS: nonprimitive rank-four controls 23 maximum minors used 32

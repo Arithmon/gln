@@ -3,8 +3,8 @@
 This contribution formalizes an explicit family of rational matrix sequences
 in the native `FirstWorld` interface of GLn. It establishes conditional graph
 height formulas and a criterion for the morphism property at a prescribed
-divisor for 23 explicit octonion multiplication operators. It does not
-construct a `FirstWorld` model or prove any new automorphy result.
+divisor for 23 explicit octonion multiplication operators (one for each
+of the specified nonclosed markings). It does not construct a `FirstWorld` model or prove any new automorphy result.
 
 ## Main results
 
@@ -44,13 +44,14 @@ verification scopes:
 
 | Denominator | Markings | Graph-height result |
 |---|---:|---|
-| 1 (multiplicatively closed) | 7 | Zero-height principle; finite closed-case checks |
+| 1 (multiplicatively closed) | 7 | Finite checks only; no native theorem instantiated for these markings |
 | 2 | 15 | $(\log 2)/2$, formalized |
 | 4 | 8 | $\log 2$, formalized |
 
 In particular the native theorem is about the **23 specified witnesses**.
-The closed cases are certified separately by finite tests, not by a native
-classification theorem over all octonionic unit words. Nor is the
+The seven closed markings are checked separately by finite tests. The general
+zero-height principle is formalized, but its hypotheses have not been
+established in the native model for these seven specific markings. Nor is the
 exhaustiveness of the 30 stored code markings formalized in Lean.
 
 ## Mathematical argument
@@ -72,19 +73,18 @@ gives the matching upper bound. The same contraction and inverse morphism
 yield the necessary divisor inequality, and the volume Lipschitz bound
 gives its converse.
 
-The original rank-four extraction proof and independent arithmetic controls
-are retained in [PROOF.md](PROOF.md), [TRACE_HEIGHT.md](TRACE_HEIGHT.md),
-[HALF_HEIGHT.md](HALF_HEIGHT.md), and [BOUNDED_EXTRACTION.md](BOUNDED_EXTRACTION.md).
-
 ## Verification and reproduction
 
 Pinned upstream commit: 9924a353b78b2920c20fdf585ae0e302d6206451.
 Lean 4.34.1; Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
-The [full-source verification receipt](full_replay.log) records all 23 native
-modules compiled with their **original, unmodified import headers**, followed by
-the 16 local modules in the main theorem dependency cone. Seven additional
-local modules were compiled separately against the same environment. All local
-modules pass with warnings treated as errors.
+The [full-source verification receipt](full_replay.log) records compilation of
+23 upstream dependency modules with their original import headers, and 16
+contributed Lean modules in the theorem dependency cone. The receipt was
+obtained after cache preparation and a resumed driver run, with recompilation
+of the final corrected module. It also records seven separately compiled
+supplementary modules from the archived development snapshot. The 16 contributed
+source files here are unchanged from that verification; they passed with
+warnings treated as errors.
 
 The native theorems depend only on the standard Lean axioms
 `propext`, `Classical.choice`, and `Quot.sound`. The finite checks
@@ -103,15 +103,28 @@ commit as an ancestor. The full import is substantially larger than the
 targeted probe (the verification used approximately 11 GB of disk, including
 the Lean toolchain and cache).
 
-The script verifies the exact native source bytes against the pinned base,
-constructs an isolated build with 23 native modules, builds the local
-theorem dependency cone, checks the reported axioms, and runs the exact
-Python replays. Add the option `--include-auxiliary` to compile all 23 local
-Lean modules, including the independent historical lemmas. The script does
-not change the original checkout or build all of GLn.
-See [DEVELOPMENT.md](DEVELOPMENT.md) for the history of the preliminary
-targeted-import and prefix experiments, which used different verification
-scopes.
+The script verifies the exact upstream source bytes against the pinned base,
+constructs an isolated build of the 23 upstream dependency modules and the 16
+contributed theorem modules, checks the reported axioms, and runs the exact
+Python replays. It does not change the original checkout or build all of GLn.
+The upstream `lakefile.toml` is unchanged: the default GLn build does not
+include these examples. Use the explicit reproduction command above rather
+than interpreting the upstream build as a check of this contribution.
+
+## Provenance and scope
+
+This work was developed with AI assistance (OpenAI ChatGPT and Anthropic
+Claude), including mathematical exploration, Lean formalization, and
+cross-checks. The formal declarations have been checked by Lean as documented
+above; the mathematical interpretation has not received independent human
+review.
+
+The full development history, supplementary lemmas, preliminary probes and
+historical proof notes are retained in the [archived development snapshot](https://github.com/Arithmon/gln/tree/e2c3f397cd652d11853988e85fcb1a749d422cce/Arithmon/ChargedOctonions).
+Earlier statements there about incomplete native verification, including
+`native_probe_status.txt` and `HALF_HEIGHT.md`, are historical and superseded
+by the full-source receipt. This contribution includes only the theorem
+cone and its reproduction materials.
 
 The main theorems are conditional on the `FirstWorld` model parameter,
 rather than on a claim that the model exists. No upstream definitions,
