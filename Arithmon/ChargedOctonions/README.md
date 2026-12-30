@@ -107,6 +107,17 @@ The script verifies the exact upstream source bytes against the pinned base,
 constructs an isolated build of the 23 upstream dependency modules and the 16
 contributed theorem modules, checks the reported axioms, and runs the exact
 Python replays. It does not change the original checkout or build all of GLn.
+
+The four arithmetic replays check distinct properties:
+
+- `height_growth.py`: regenerate the finite marking and trace denominator data.
+- `gln_trace_height_audit.py`: check conjugation, trace contraction and the
+  doubled-numerator negative controls on specified matrix powers.
+- `gln_half_height_audit.py`: check the two-adic lattice degree inequalities
+  and their saturation on finite powers, with smaller-twist negative controls.
+  This lattice calculation is not a construction or verification of a `FirstWorld` model.
+- `gln_bounded_inverse_audit.py`: check integral left inverses and coefficient
+  bounds, including doubled-column negative controls.
 The upstream `lakefile.toml` is unchanged: the default GLn build does not
 include these examples. Use the explicit reproduction command above rather
 than interpreting the upstream build as a check of this contribution.
@@ -121,6 +132,7 @@ review.
 
 The full development history, supplementary lemmas, preliminary probes and
 historical proof notes are retained in the [archived development snapshot](https://github.com/Arithmon/gln/tree/e2c3f397cd652d11853988e85fcb1a749d422cce/Arithmon/ChargedOctonions).
+The snapshot is also retained by the [archive branch](https://github.com/Arithmon/gln/tree/archive/charged-octonion-witnesses-v1.0).
 Earlier statements there about incomplete native verification, including
 `native_probe_status.txt` and `HALF_HEIGHT.md`, are historical and superseded
 by the full-source receipt. This contribution includes only the theorem

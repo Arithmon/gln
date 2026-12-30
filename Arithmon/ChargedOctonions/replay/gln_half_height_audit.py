@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 9 replay: swap-and-sum premises in a toy 2-adic lattice model.
+"""Finite arithmetic replay of swap-and-sum inequalities in a 2-adic lattice model.
 
 For each of the 23 nonclosed v0.2 witnesses and each tested power m, take the
 actual matrix A^m in the marked integral basis and the local lattices
@@ -9,12 +9,12 @@ actual matrix A^m in the marked integral basis and the local lattices
 with degree deg(Lam) = -v_2(det of a basis) in units of log 2 (rank 8, so a
 twist of size md on a rank-one object contributes 8md).  With P = md this is
 the 2-adic part of the natural lattice reading of deg_{(s,t)}(G_f).  The
-script checks every premise of HalfHeight.SwapSum, their saturation, the
-exact value h = c/2, and two negative controls.
+script checks the lattice analogues of the swap-and-sum inequalities,
+their saturation at h = c/2, and two smaller-twist negative controls.
 
 This is NOT a FirstWorld model and proves nothing about the native degrees:
-it only shows that, on the actual witnesses, the premises of the abstract
-lemma are jointly satisfiable and saturated at the claimed value.
+it checks finite lattice identities on the specified matrices. The native
+height theorem is proved separately in NativeFirstWorldHeight.lean.
 Standard library only; exact Fraction arithmetic.
 """
 import json
@@ -160,7 +160,7 @@ def audit(A, d, powers):
         dImg = deg(p, p, P, Pinv)        # deg_{(P,P)}(G_f)
         dK = deg(min(0, p), min(p, 0), P, Pinv)   # antidiagonal kernel: meet of the twists
         dX, dBot = dFwd + dBwd, 0
-        # premises of HalfHeight.SwapSum
+        # Lattice analogues of the swap-and-sum inequalities
         assert dFwd >= 0 and dInv >= 0 and dBot <= 0
         assert dInv <= dBot + dBwd
         assert dImg == c - h             # vol_add with rank one
@@ -199,7 +199,7 @@ def main():
     total = counts[1] + counts[2]
     assert (closed, counts[1], counts[2]) == (7, 15 * len(POWERS), 8 * len(POWERS))
     print(f"PASS: {total} witness powers (d=1: {counts[1]}, d=2: {counts[2]}), m in {POWERS[0]}..{POWERS[-2]} and {POWERS[-1]}")
-    print("      all SwapSum premises hold and are saturated; 2*ht = ddeg(P) (ht = 4md of 8md, i.e. c/2); ht(G_f) = ht(G_f^-1)")
+    print("      all swap-and-sum inequalities hold and are saturated; 2*ht = ddeg(P) (ht = 4md of 8md, i.e. c/2); ht(G_f) = ht(G_f^-1)")
     print(f"      negative controls: twist P - 1 fails in both directions ({total} powers); {closed} closed markings have height 0")
     return 0
 

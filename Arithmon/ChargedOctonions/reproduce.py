@@ -164,8 +164,6 @@ def main() -> None:
                         help="empty directory outside this checkout")
     parser.add_argument("--resume", action="store_true",
                         help="reuse a previously prepared isolated workspace, recompiling all modules")
-    parser.add_argument("--include-auxiliary", action="store_true",
-                        help="also compile the independent historical Lean modules")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     work = args.workspace.resolve()
@@ -187,10 +185,10 @@ def main() -> None:
     native_order = verify_sources(root, work)
     if list(work.glob("ArithmonNativeImports.*")):
         parser.error("Targeted import probe found; use a fresh full workspace.")
-    roots = (TARGET,)
-    if args.include_auxiliary:
-        roots += tuple(PREFIX + p.stem for p in sorted((root / "Arithmon/ChargedOctonions").glob("*.lean")))
-    local_order = import_order(root, roots, PREFIX)
+    local_order = import_order(root, (TARGET,), PREFIX)
+    local_sources = {PREFIX + p.stem for p in (root / "Arithmon/ChargedOctonions").glob("*.lean")}
+    if len(local_order) != 16 or set(local_order) != local_sources:
+        raise ValueError("Expected exactly the 16 contributed theorem-cone modules.")
     # Copy only trusted checkout sources; every local module is recompiled.
     for module in local_order:
         rel = module_path(module)
