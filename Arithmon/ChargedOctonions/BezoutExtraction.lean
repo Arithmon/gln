@@ -12,6 +12,7 @@ open scoped BigOperators
 
 variable {ι κ J : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [Fintype J]
 
+omit [DecidableEq ι] in
 /-- Given a Bezout combination of square minors, obtain an integral left inverse
 by summing adjugate-selector products. The selectors are explicit matrices. -/
 theorem left_inverse_of_bezout

@@ -53,9 +53,9 @@ theorem finite_dyadic (p : Prime) (b : ℤ) (k : ℕ) :
   rw [map_div₀, map_pow]
   by_cases h : p = twoPrime
   · subst p
-    rw [if_pos rfl, abs_two_at_two, inv_pow, div_inv_eq_mul]
+    rw [ite_eq_left rfl, abs_two_at_two, inv_pow, div_inv_eq_mul]
     exact mul_le_of_le_one_left (by positivity) (adicAbv_intCast_le_one ℚ _ _)
-  · rw [if_neg h, abs_two_elsewhere p h, one_pow, div_one]
+  · rw [ite_eq_right h, abs_two_elsewhere p h, one_pow, div_one]
     exact adicAbv_intCast_le_one ℚ _ _
 
 #print axioms twoPrime_ideal

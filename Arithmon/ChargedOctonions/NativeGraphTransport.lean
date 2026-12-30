@@ -12,6 +12,7 @@ abbrev PairMap (L : Lin) := L.Map (Unit ⊕ Unit) (Unit ⊕ Unit)
 def twists (D E : L.Div) : Unit ⊕ Unit → L.Div :=
   Sum.elim (fun _ => D) fun _ => E
 
+omit [Ranked L] [Degrees L] in
 theorem graph_as_pair (f : UMap L) (v : Unit ⊕ Unit → L.M) :
     v ∈ f.graph ↔ ∃ x : Unit → L.M, v = Sum.elim x (f x) := by
   rw [Lin.Map.mem_graph]
@@ -60,6 +61,7 @@ def shear (x y : UMap L) : PairMap L :=
   (Lin.Map.ofMat Mat.fst).pair
     (x.comp (Lin.Map.ofMat Mat.snd) + y.comp (Lin.Map.ofMat Mat.fst))
 
+omit [Ranked L] [Degrees L] in
 theorem shear_apply (x y f : UMap L) (u : Unit → L.M) :
     shear x y (Sum.elim u (f u)) = Sum.elim u ((x*f+y) u) := by
   simp [shear]
@@ -71,6 +73,7 @@ theorem shear_mor {x y : UMap L} {F : L.Div}
     ((hx.comp (Lin.Map.Mor.ofMat (f := Mat.snd) .snd)).add
       (hy.comp (Lin.Map.Mor.ofMat (f := Mat.fst) .fst)))
 
+omit [Ranked L] [Degrees L] in
 theorem post_apply (x f : UMap L) (u : Unit → L.M) :
     ((1 : UMap L).prod x) (Sum.elim u (f u)) = Sum.elim u ((x*f) u) := by simp
 
@@ -106,6 +109,7 @@ theorem height_add {f g : UMap L} (hf : Bdl f.graph) (hg : Bdl g.graph) :
   exact (ht_map_le r hX).trans ((ht_inf_le (Bdl.comap hf) (Bdl.comap hg)).trans
     (add_le_add (ht_comap_le p hf) (ht_comap_le q hg)))
 
+omit [Ranked L] [Degrees L] in
 theorem inverse_graph {f g : UMap L} (hfg : f*g = 1) (hgf : g*f = 1) :
     g.graph = f.graph.reindex (Equiv.sumComm Unit Unit) := by
   ext v

@@ -1,5 +1,5 @@
 # v0.8 — Minimal charged divisor and a strictly positive graph height
-Date: 2026-12-29. Source-pinned ordinary mathematical derivation, not yet Lean formalized.
+Date: 2026-12-29. Historical rank-four proof, retained for comparison. The shorter trace argument is now formalized in [NativeFirstWorldHeight.lean](NativeFirstWorldHeight.lean); see [README.md](README.md) for the current verification scope.
 Source: [constantterm/gln, Challenge.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean), commit 9924a353b78b2920c20fdf585ae0e302d6206451, Git blob 5fce885445240d6c0f0cdb621c71ea8cbc56a400. See v0.7 for the exact definitions and precise marked-basis powers.
  
 **Later shorter route:** [TRACE_HEIGHT.md](TRACE_HEIGHT.md) derives the same matrix-height interval and minimum-charge theorem directly from the quadratic trace and static conjugacy to the inverse, and proves exact height for the scalar trace graph. The original matrix-extraction route is retained for comparison.

@@ -1,7 +1,6 @@
 # Stage 6 — Trace calibration and a shorter proof of the minimum charge
 
-Date: 2026-12-29. Source-pinned ordinary mathematics; exact finite
-replay of the actual witnesses, not a new native Lean theorem.
+Date: 2026-12-29. Historical mathematical derivation. The corresponding trace and graph-height results are now formalized in [NativeFirstWorldHeight.lean](NativeFirstWorldHeight.lean). The finite replay itself does not verify the native degree axioms.
 
 The earlier rank-four integral extraction is still valid and gives
 a stronger arithmetic matrix statement. But **neither it nor the

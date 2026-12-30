@@ -21,7 +21,7 @@ theorem finite_bad_places (q : ℚ) : {p : Prime | 1 < localAbs (some p) q}.Fini
   have ha := FinitePlace.norm_le_one ℚ p a
   have hbn := (FinitePlace.norm_eq_one_iff_notMem ℚ p b).2 hn
   rw [FinitePlace.norm_embedding] at ha hbn
-  simp only [Set.mem_setOf_eq,localAbs,map_div₀,hbn,div_one] at hp
+  simp only [Set.mem_ofPred_eq,localAbs,map_div₀,hbn,div_one] at hp
   linarith
 
 def fixedLogFun (q : ℚ) (v : Option Prime) : ℝ := Real.log (max 1 (localAbs v q))
@@ -67,14 +67,14 @@ theorem static_bound (M : MQ) (v : Option Prime) (n : ℕ) (i j : Fin n.factoria
     localAbs v (staticSeq M n i j) ≤ Real.exp (staticCharge M v) := by
   have h1 : 1 ≤ Real.exp (staticCharge M v) := Real.one_le_exp_iff.2 (staticCharge_nonneg M v)
   by_cases hn : 8 ≤ n
-  · rw [staticSeq,dif_pos hn,factorial_entry]
+  · rw [staticSeq,dite_eq_left hn,factorial_entry]
     split_ifs
     · refine (fixedLog_bound _ _).trans (Real.exp_le_exp.mpr ?_)
       simp only [staticCharge,Finsupp.finsetSum_apply]
       exact Finset.single_le_sum (fun p _ => fixedLog_nonneg (M p.1 p.2) v)
         (Finset.mem_univ (((factorialEquiv n hn).symm i).1,((factorialEquiv n hn).symm j).1))
     · rw [local_zero]; positivity
-  · simp only [staticSeq,dif_neg hn,Matrix.one_apply]
+  · simp only [staticSeq,dite_eq_right hn,Matrix.one_apply]
     split_ifs
     · cases v <;> simpa [localAbs,house] using h1
     · rw [local_zero]; positivity

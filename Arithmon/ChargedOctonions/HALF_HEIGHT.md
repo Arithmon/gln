@@ -1,8 +1,6 @@
 # Stage 9 — Exact half height by swap and sum
 
-Date: 2026-12-29. Source-pinned ordinary mathematical derivation against the same
-`Degrees` axioms as PROOF.md; **not formalized against the native model**. Only the
-abstract inequality skeleton is kernel-checked (`HalfHeight.lean`, core Lean).
+Date: 2026-12-29. Historical swap-and-sum proof against the same Degrees axioms as PROOF.md. Its abstract skeleton is kernel-checked in HalfHeight.lean; the alternative native submodularity proof is formalized in [NativeGraphTransport.lean](NativeGraphTransport.lean) (half_upper).
 Source: constantterm/gln `Challenge.lean` at commit
 9924a353b78b2920c20fdf585ae0e302d6206451; line numbers below refer to that file.
 

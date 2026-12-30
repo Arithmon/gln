@@ -49,7 +49,7 @@ theorem local_dyadic (d m : ℕ) (v : Prime) (b : ℤ) :
   refine H.trans_eq ?_
   by_cases hv : v = twoPrime
   · subst v
-    rw [if_pos rfl,charge,Finsupp.single_eq_same]
+    rw [ite_eq_left rfl,charge,Finsupp.single_eq_same]
     rw [mul_comm (d:ℝ) (Real.log 2), mul_assoc, ← Nat.cast_mul, mul_comm (Real.log 2), Real.exp_nat_mul, Real.exp_log (by norm_num : (0:ℝ)<2)]
   · simp [hv,charge,Finsupp.single_eq_of_ne (show (some v : Option Prime) ≠ some twoPrime from by simpa using hv)]
 
@@ -64,7 +64,7 @@ theorem pair_bounds {c : Conjugator} (hc : c ∈ conjugators) :
   intro n i j
   by_cases hn : 8 ≤ n
   · obtain ⟨ha,hb,⟨a,ea⟩,⟨b,eb⟩⟩ := H n hn i j
-    simp only [forward,backward,dif_pos hn,localAbs,house_rat]
+    simp only [forward,backward,dite_eq_left hn,localAbs,house_rat]
     refine ⟨(by exact_mod_cast ha : |((factorialHom n hn (A c^n.factorial) i j):ℝ)| ≤ (C:ℝ)) |>.trans (le_max_right _ _),
       (by exact_mod_cast hb : |((factorialHom n hn (B c^n.factorial) i j):ℝ)| ≤ (C:ℝ)) |>.trans (le_max_right _ _),?_,?_⟩
     · intro v
@@ -73,7 +73,7 @@ theorem pair_bounds {c : Conjugator} (hc : c ∈ conjugators) :
     · intro v
       rw [eb]
       simpa [localAbs,z,pow_mul] using local_dyadic c.w.d n.factorial v b
-  · simp only [forward,backward,dif_neg hn,Matrix.one_apply]
+  · simp only [forward,backward,dite_eq_right hn,Matrix.one_apply]
     split_ifs <;> simp [localAbs,house,Real.one_le_exp_iff,mul_nonneg (charge_nonneg _ _) (by positivity : 0 ≤ (n.factorial:ℝ)),Real.exp_nonneg]
 
 /-- Every uniform archimedean constant is absorbed by a strictly positive

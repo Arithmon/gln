@@ -57,9 +57,9 @@ def F (d : ℕ) : L.Div := divisor W (infinityCharge d)
 def cost (d : ℕ) : ℝ := d * Real.log 2
 
 theorem P_eq (d : ℕ) : P W d = cost d • W.div (some twoPrime) := by
-  simp [P,divisor,charge,cost,Finsupp.linearCombination_single]
+  simp only [P,divisor,charge,cost,Finsupp.linearCombination_single]
 theorem F_eq (d : ℕ) : F W d = cost d • W.div none := by
-  simp [F,divisor,infinityCharge,cost,Finsupp.linearCombination_single]
+  simp only [F,divisor,infinityCharge,cost,Finsupp.linearCombination_single]
 theorem cost_nonneg (d : ℕ) : 0 ≤ cost d := by unfold cost; positivity
 
 theorem P_nonneg (d : ℕ) : 0 ≤ P W d := by
@@ -153,6 +153,7 @@ theorem meet_signed (P F : L.Div) (hp : 0 ≤ P) (hf : 0 ≤ F) (h : P ⊓ F = 0
   · rw [e] at h'
     rw [h',zero_add,zero_sub,min_eq_right (by linarith)]
 
+omit [Ranked L] [Degrees L] in
 theorem identity_graph : (1 : UMap L).graph = Lin.Sub.ker (Mat.fst-Mat.snd) := by
   ext x
   simp [Lin.Map.mem_graph,funext_iff,sub_eq_zero]
@@ -179,7 +180,8 @@ theorem trace_height_lower {c : Conjugator} (hc : c ∈ conjugators) :
   have Hz : z.Mor 0 (fun _ => f-p) := by
     simpa [z,f,p,signed_divisor] using action_mor W site (sInvLarge c.w.d)
   have Hz' : z.Mor (fun _ => f) (fun _ => f+f-p) := by
-    convert Hz.add_const f using 1 <;> ext <;> simp <;> abel
+    convert Hz.add_const f using 1 <;> ext <;> simp
+    abel
   have H1 := transport (shear_mor hx hy) htB (shear_apply x y t)
   have H2 := transport (post_mor Hz') hsB (post_apply z s)
   change deg (twists 0 0) t.graph ≤ deg (twists 0 f) (x*t+y).graph at H1
@@ -318,7 +320,8 @@ theorem charge_necessary {c : Conjugator} (hc : c ∈ conjugators) (E : L.Div)
   have hz : z.Mor 0 (fun _ => f-p) := by
     simpa [z,f,p,signed_divisor] using action_mor W site (sInvLarge c.w.d)
   have hz' : z.Mor (fun _ => f+(E⊔0)) (fun _ => f+f+(E⊔0)-p) := by
-    convert hz.add_const (f+(E⊔0)) using 1 <;> ext <;> simp <;> abel
+    convert hz.add_const (f+(E⊔0)) using 1 <;> ext <;> simp
+    abel
   have hI : (1 : UMap L).Mor 0 (fun _ => f+f+(E⊔0)-p) :=
     (action_scalar_inverse W site c.w.d) ▸ hz'.mul hs
   have hneg2 := degree_negative_part_zero hI
